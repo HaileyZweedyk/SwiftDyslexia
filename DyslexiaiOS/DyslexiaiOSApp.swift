@@ -1,17 +1,20 @@
-//
-//  DyslexiaiOSApp.swift
-//  DyslexiaiOS
-//
-//  Created by Hailey Zweedyk on 3/22/26.
-//
-
 import SwiftUI
 
-@main
-struct DyslexiaiOSApp: App {
+struct DyslexiaiOSRoot: App {
+
+    @StateObject private var viewModel = AppViewModel()
+
     var body: some Scene {
+
         WindowGroup {
-            ContentView()
+
+            NavigationStack {
+
+                WordView(
+                    viewModel: viewModel
+                )
+            }
         }
     }
 }
+

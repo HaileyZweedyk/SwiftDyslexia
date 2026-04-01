@@ -2,23 +2,25 @@
 //  ContentView.swift
 //  DyslexiaiOS
 //
-//  Created by Hailey Zweedyk on 3/22/26.
+//  Created by Hailey Zweedyk on 3/12/26.
 //
 
 import SwiftUI
 
 struct ContentView: View {
+
+    @StateObject private var viewModel = AppViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+
+        NavigationStack {
+
+            WordView(viewModel: viewModel)
         }
-        .padding()
     }
 }
 
 #Preview {
+
     ContentView()
 }
